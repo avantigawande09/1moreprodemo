@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1More Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Lora:ital@1&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:600 15px/1.65 Inter,sans-serif;background:#F5F5ED;color:#6D2C20}
+.strip{background:#701210;color:#F5F5ED;white-space:nowrap;overflow:hidden;padding:7px 0;font-size:14.4px}
+.strip div{display:inline-block;animation:run 30s linear infinite}.strip span{padding-right:40px}
+@keyframes run{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:5;background:#F5F5ED;border-bottom:1px solid #FFCEB3}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 20px;max-width:1200px;margin:auto}
+.logo{font:700 1.5rem Poppins,sans-serif;color:#FF5C39;text-decoration:none;justify-self:start}.logo img{display:block;height:42px}
+nav{display:flex;gap:28px}
+a,button{font:inherit;color:#6D2C20;background:none;border:0;cursor:pointer;text-decoration:none}
+nav a:hover,.tools button:hover{color:#D3002E}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.tools button{display:flex;align-items:center;gap:5px;padding:6px 0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.n{background:#FF5C39;color:#fff;border-radius:20px;padding:0 7px;font-size:12px}
+.search{display:flex;align-items:center;flex:1;min-width:0;max-width:220px;background:#fff;border:1px solid #FFCEB3;border-radius:40px;padding:0 12px}.search:focus-within{border-color:#FF5C39}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:#6D2C20;padding:8px 0}.search button{display:flex;color:#6D2C20;padding:4px 0}.search svg{width:18px;height:18px}
+.end{display:flex;justify-content:flex-end;align-items:center;gap:14px;min-width:0}
+#menu{display:none;justify-self:start;font-size:22px}
+dialog{margin:auto;border:0;border-radius:20px;padding:24px;background:#F5F5ED;color:#6D2C20;text-align:center;width:min(90vw,340px)}
+#ok{background:#D3002E;color:#fff;border-radius:30px;padding:9px 24px;margin-top:14px}
+:focus-visible{outline:3px solid #294AD3}
+@media(max-width:900px){
+.bar{grid-template-columns:auto 1fr auto;padding:10px 14px}#menu{display:block}.logo{justify-self:center}.tools span.t{display:none}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:#F5F5ED;flex-direction:column;gap:14px;padding:16px;border-bottom:3px solid #FF5C39}.bar:has(#menu input:checked) nav{display:flex}}
+@media(max-width:1100px){.end{display:contents}.tools{grid-column:3;grid-row:1}.search{grid-column:1/-1;grid-row:2;max-width:none}}
+@media(prefers-reduced-motion:reduce){.strip div{animation:none}}
+
+.hero{position:relative;overflow:hidden}.track{display:flex;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.sl{position:relative;flex:0 0 100%;min-width:0;height:640px;overflow:hidden;color:#fff;isolation:isolate}
+.sl:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:radial-gradient(circle closest-side,transparent 98%,#F5F5ED 100%) 0 100%/80px 80px;background-repeat:round no-repeat;z-index:3}
+.copy{position:relative;z-index:2}
+.copy h2{font:700 clamp(2.1rem,5vw,4.2rem)/1.08 Poppins,sans-serif;margin:10px 0 20px}.copy p{margin:0 0 22px;font-size:17px;max-width:380px}
+.script{font:italic 1.3rem Lora,serif}a.cta{display:inline-block;background:#FDC12C;color:#54104E;border-radius:40px;padding:13px 30px}a.cta:hover{background:#fff}
+.pk{display:block;filter:drop-shadow(0 22px 18px rgba(49,38,95,.45));animation:float 5s ease-in-out infinite;transition:translate .9s .3s,opacity .9s .3s}
+
+@keyframes float{50%{transform:translateY(-16px) rotate(var(--r,0deg))}0%,100%{transform:rotate(var(--r,0deg))}}
+.s1{background:#54104E;text-align:center}.s1 .copy{padding:46px 16px}.s1 .pk{position:absolute;bottom:40px;height:340px}.left{left:7%;--r:-13deg}.right{right:7%;--r:13deg;animation-delay:-2.5s}
+.s2{background:#FF5C39;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:0 max(56px,calc(50% - 560px))}
+.rings{height:100%;display:grid;place-items:center;background:radial-gradient(circle,#FDC12C 0 150px,rgba(255,255,255,.28) 151px 200px,rgba(255,255,255,.16) 201px 255px,rgba(255,255,255,.08) 256px 310px,transparent 311px)}
+.rings .pk{height:440px;--r:5deg}
+.s3{background:#6D2C20;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:20px;padding:0 max(56px,calc(50% - 560px))}
+.giant{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(12rem,38vw,34rem)/1 Poppins,sans-serif;color:#FF5C39;z-index:-1}
+.s3 .stage{position:relative;height:100%;display:grid;place-items:center}.s3 .pk{height:400px;--r:-6deg}
+.facts{list-style:none;justify-self:end;display:grid;gap:18px}.facts li{background:#F5F5ED;color:#701210;border-radius:30px;padding:11px 20px;opacity:0;transform:translateX(30px);transition:.5s}.on .facts li{opacity:1;transform:none;transition-delay:.9s}.on .facts li:nth-child(2){transition-delay:1.2s}.on .facts li:nth-child(3){transition-delay:1.5s}
+.fx{position:absolute;inset:0;pointer-events:none}.fx>*{position:absolute;animation:bob var(--d) var(--w) ease-in-out infinite}
+.fx img{filter:drop-shadow(0 8px 6px rgba(49,38,95,.35))}@keyframes bob{50%{translate:0 -24px;rotate:30deg}}
+.fx.in>*{top:-10%;animation:pour var(--d) var(--w) ease-in infinite}@keyframes pour{0%{opacity:0}15%,80%{opacity:1}100%{top:var(--end);left:var(--x);opacity:0;rotate:280deg}}
+.dustfx i{width:7px;height:7px;border-radius:50%;background:#FFCEB3}
+
+.ar{position:absolute;top:50%;width:38px;height:38px;border-radius:50%;background:#F5F5ED;color:#701210;z-index:4}.ar.l{left:10px}.ar.r{right:10px}
+.dots{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:4}.dots button{width:10px;height:10px;border-radius:10px;background:#F5F5ED;border:1px solid #701210}.dots button.sel{width:30px;background:#FF5C39}
+@media(max-width:800px){.sl{height:700px}.s1 .pk{height:250px;bottom:80px}.left{left:3%}.right{right:3%}
+.s2,.s3{grid-template-columns:minmax(0,1fr);text-align:center;align-content:start;padding:30px 20px 0;gap:0}.copy p{margin-inline:auto}
+.rings{height:370px;background-size:80% 80%;background-position:center;background-repeat:no-repeat}.rings .pk{height:310px}
+.s3 .stage{height:300px}.s3 .pk{height:260px}.facts{justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:12px}.facts li{padding:6px 11px}
+.ar{top:auto;bottom:40px}}
+@media(prefers-reduced-motion:reduce){.pk,.fx>*{animation:none!important}.fx.in{display:none}.track,.copy>*,.pk{transition:none}}
+.shop{padding:64px 16px 72px;text-align:center;max-width:1100px;margin:auto;scroll-margin-top:70px}
+.shop h2{font:700 clamp(2rem,5vw,3.2rem)/1.15 Poppins,sans-serif;color:#54104E}.sub{font:italic 1.2rem Lora,serif;margin:8px 0 26px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:34px}.tabs label{border:1px solid #FFCEB3;border-radius:40px;padding:9px 20px;background:#fff}.tabs label:has(:checked){background:#54104E;border-color:#54104E;color:#fff}
+.items{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.item{position:relative;width:min(100%,330px);background:#fff;border-radius:26px;padding:12px 12px 20px}.item[hidden]{display:none}
+.photo{position:relative;display:block;width:100%;aspect-ratio:8/9;padding:0;border-radius:18px;overflow:hidden;background:#F5F5ED}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s,transform .5s}.photo .alt{opacity:0}
+.photo.flip .alt,.photo:focus-visible .alt{opacity:1}@media(hover:hover){.photo:hover .alt{opacity:1}.photo:hover img{transform:scale(1.03)}}
+.item h3{font:700 1.1rem Poppins,sans-serif;color:#701210;margin:14px 0 4px}.item p{font-size:14px}.item strong{display:block;margin:10px 0;color:#D3002E;font:700 1.25rem Poppins,sans-serif}
+button.buy{width:100%;background:#D3002E;color:#fff;border-radius:40px;padding:12px}button.buy:hover{background:#701210}
+.best{background:#FFCEB3;padding:60px 0 44px;text-align:center;scroll-margin-top:70px}
+.best h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#54104E;padding:0 16px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:44px max(20px,calc(50% - 570px)) 20px;scroll-padding-inline:max(20px,calc(50% - 570px))}
+.bs{flex:0 0 min(78vw,267px);scroll-snap-align:start;background:#fff;border-radius:26px;padding:16px}
+.pop{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:250px;padding:14px;border-radius:18px;background:radial-gradient(circle,#FF5C39 0 92px,#F5F5ED 93px)}
+.pop img{height:215px;max-width:100%;object-fit:contain;object-position:bottom;}
+.duo img{max-width:52%}
+.bs h3{font:700 1rem Poppins,sans-serif;color:#701210;margin:14px 0 4px;min-height:2.4em}.bs p{font-size:13px}
+.stars span{color:#FDC12C;font-size:17px}.stars small{display:block;color:#31265F}
+.bs strong{display:block;margin:10px 0;color:#D3002E;font:700 1.1rem Poppins,sans-serif}
+.nav2{display:flex;justify-content:center;gap:12px}.nav2 button{width:44px;height:44px;border-radius:50%;background:#54104E;color:#fff}
+/* 3 products per page, centred */
+.best .rail{max-width:1020px;margin:0 auto;padding:44px 0 20px;gap:24px;scroll-padding:0}
+.best .bs{flex:0 0 calc((100% - 48px)/3);min-width:0;scroll-snap-align:none}.best .bs:nth-child(3n+1){scroll-snap-align:start}
+.nav2{align-items:center}#pg{min-width:52px;font-weight:600;color:#54104E}
+@media(max-width:1060px){.best .rail{margin:0 20px}}
+@media(max-width:860px){.best .bs{flex-basis:calc((100% - 24px)/2)}.best .bs:nth-child(odd){scroll-snap-align:start}.best .bs:nth-child(even){scroll-snap-align:none}}
+@media(max-width:560px){.best .bs{flex-basis:100%;scroll-snap-align:start!important}.best .rail{margin:0 auto;width:min(300px,calc(100% - 40px))}}
+.usp{background:#F5F5ED;border-block:3px solid #FDC12C;padding:30px 16px}
+.usp ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:24px 10px;max-width:1150px;margin:auto;text-align:center}
+.usp span{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 10px;border-radius:50%;background:#FFCEB3;color:#D3002E;transition:.3s}
+.usp svg{width:30px;height:30px}.usp li:hover span{background:#D3002E;color:#fff;transform:translateY(-5px) rotate(-8deg)}
+.usp b{display:block;font:700 1rem Poppins,sans-serif;color:#54104E}.usp small{font-size:13px}
+@media(max-width:900px){.usp ul{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.usp ul{grid-template-columns:repeat(2,1fr)}}
+.how{padding:64px 16px;max-width:1100px;margin:auto;text-align:center;scroll-margin-top:70px}
+.how h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#54104E}.how h3{font:700 1.6rem Poppins,sans-serif;color:#701210;margin:52px 0 20px}
+.howgrid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;text-align:left}
+.player{position:relative;height:620px;border-radius:28px;overflow:hidden;background:#6D2C20}
+.player figure{position:absolute;inset:0;opacity:0;transition:opacity .7s}.player figure.on{opacity:1}
+.player figure:before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(24px) brightness(.7)}
+.player img{position:absolute;top:0;left:0;width:100%;height:calc(100% - 118px);object-fit:contain;transform:scale(.93);transition:transform 4.5s}.player .on img{transform:scale(1)}
+.player figcaption{position:absolute;left:12px;right:12px;bottom:58px;background:#F5F5ED;border-radius:16px;padding:8px 14px;font-size:13px}.player figcaption b{display:block;font:700 1rem Poppins,sans-serif;color:#701210}
+.controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px;align-items:center}#play{width:36px;height:36px;border-radius:50%;background:#FF5C39;color:#fff;flex:none}
+.bars{display:flex;gap:6px;flex:1}.bars button{flex:1;padding:12px 0}.bars i{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.4);overflow:hidden}
+.bars .done i{background:#FDC12C}.bars .on i:after{content:"";display:block;height:100%;background:#FDC12C;animation:fill 4.5s linear both}@keyframes fill{from{width:0}}
+.player.paused i:after{animation-play-state:paused!important}
+.good,.who{list-style:none}.good li{display:flex;gap:16px;align-items:center;background:#fff;border-radius:20px;padding:18px;margin-bottom:14px}
+.good span{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#FFCEB3;color:#D3002E;font:700 1.4rem Poppins,sans-serif;animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.09)}}
+.good b,.who b{display:block;font:700 1rem Poppins,sans-serif;color:#701210}.good li.add{background:#FDC12C;color:#701210}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.who li{background:#FFCEB3;border-radius:20px;padding:20px;transition:transform .3s}.who li:hover{transform:translateY(-6px)}.who span{display:block;font-size:2rem}.who .care{background:#fff;border:2px solid #294AD3}
+.doc{margin-top:18px;background:#fff;border-radius:14px;padding:14px;font-size:14px}
+@media(max-width:800px){.howgrid{grid-template-columns:minmax(0,1fr)}.player{height:520px}.who{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.player img,.good span,.bars i:after{animation:none!important;transition:none;transform:none}}
+/* compact pop-up boxes */
+.how h3{margin:36px 0 18px}.who{grid-template-columns:repeat(6,1fr);gap:12px}
+.who li{position:relative;height:118px;padding:14px 8px;border-radius:20px;cursor:pointer;display:grid;place-content:center;transition:transform .35s cubic-bezier(.3,1.7,.5,1),background .3s}
+.who span{font-size:2.1rem;line-height:1.4}.who b{font-size:.85rem}
+.who p{position:absolute;inset:0;display:grid;place-content:center;padding:10px;border-radius:20px;background:#D3002E;color:#fff;font-size:13px;line-height:1.45;opacity:0;transform:scale(.5);transition:.3s cubic-bezier(.3,1.7,.5,1)}
+.who li:hover,.who li:focus{transform:translateY(-8px) scale(1.1);z-index:2}.who li:hover p,.who li:focus p{opacity:1;transform:none}
+.who.seen li{animation:popin .5s backwards}.who.seen li:nth-child(2){animation-delay:.1s}.who.seen li:nth-child(3){animation-delay:.2s}.who.seen li:nth-child(4){animation-delay:.3s}.who.seen li:nth-child(5){animation-delay:.4s}.who.seen li:nth-child(6){animation-delay:.5s}
+@keyframes popin{from{opacity:0;scale:.4}}
+.doc{margin-top:16px;padding:9px 14px;font-size:13px}
+@media(max-width:800px){.who{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.who li,.who p{animation:none!important;transition:none}}
+.why{padding:0 0 60px;scroll-margin-top:70px}
+.band{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;background:#54104E;color:#F5F5ED;padding:56px max(24px,calc(50% - 540px)) 100px}
+.band h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#fff}.motto{font:italic 1.35rem Lora,serif;color:#FDC12C;margin:8px 0 18px}.band p{margin-bottom:10px}
+.duo2{display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(circle,#FF5C39 0 130px,transparent 131px);min-height:290px}
+.duo2 img{height:260px;max-width:50%;object-fit:contain;filter:drop-shadow(0 16px 12px rgba(49,38,95,.6));animation:sway 5s ease-in-out infinite}
+.duo2 img:first-child{--t:-8deg}.duo2 img:last-child{--t:8deg;animation-delay:-2.5s}@keyframes sway{0%,100%{rotate:var(--t)}50%{rotate:var(--t);translate:0 -12px}}
+.why ul{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1100px;margin:-55px auto 0;padding:0 16px;text-align:center}
+.why li{background:#fff;border-radius:22px;padding:22px 14px;font-size:14px;border-bottom:5px solid #FF5C39;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.why li:hover{transform:translateY(-10px) scale(1.04)}.why li span{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 10px;border-radius:18px;background:#FFCEB3;color:#D3002E;transition:.35s}
+.why li:hover span{background:#D3002E;color:#fff;rotate:-10deg}.why svg{width:28px;height:28px}.why li b{display:block;font:700 1rem Poppins,sans-serif;color:#701210;margin-bottom:4px}
+@media(max-width:850px){.band{grid-template-columns:minmax(0,1fr);text-align:center}.why ul{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.duo2 img{height:210px}.why ul{gap:10px}}
+@media(prefers-reduced-motion:reduce){.duo2 img{animation:none}.why li{transition:none}}
+.diff{padding:64px 16px;text-align:center;max-width:1180px;margin:auto}.diff h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#701210}
+.vids{background:#31265F;color:#F5F5ED;padding:64px 16px 48px;text-align:center;scroll-margin-top:70px}
+.vids h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#fff}.vids .sub{color:#FDC12C}
+.reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:1080px;margin:0 auto;padding:10px 0 24px}
+.reel{position:relative;flex:0 0 calc((100% - 54px)/4);aspect-ratio:9/16;padding:0;border-radius:24px;overflow:hidden;background:#54104E;border:3px solid transparent;transition:transform .35s cubic-bezier(.3,1.7,.5,1),border-color .3s}
+.reel:nth-child(4n+1){scroll-snap-align:start}.reel:hover{transform:scale(1.03);border-color:#FF5C39}
+.reel:before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(18px) brightness(.7)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.reel .go{position:absolute;left:50%;top:45%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:#FF5C39;color:#fff;display:grid;place-items:center;font-size:22px;animation:ping 2s infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(255,92,57,.8)}to{box-shadow:0 0 0 18px rgba(255,92,57,0)}}
+.reel .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 16px;text-align:left;color:#fff;background:linear-gradient(transparent,#31265F 75%);font:700 1.05rem/1.3 Poppins,sans-serif}
+.cap small{display:block;font:600 12px Inter,sans-serif;color:#FDC12C;margin-bottom:3px}
+.vnav{display:flex;justify-content:center;align-items:center;gap:16px}.vnav button{width:44px;height:44px;border-radius:50%;background:#F5F5ED;color:#31265F}
+#vbox{width:min(92vw,360px)}#vplay video,#vplay iframe{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;border:0;border-radius:14px;background:#31265F;margin-bottom:12px}#vclose{background:#D3002E;color:#fff;border-radius:30px;padding:9px 24px}
+@media(max-width:800px){.reel{flex-basis:calc((100% - 18px)/2)}.reel:nth-child(odd){scroll-snap-align:start}.reel .cap{font-size:.85rem;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.reel{transition:none}.reel .go{animation:none}}
+.rev{padding:64px 16px 76px;text-align:center;background:#fff;scroll-margin-top:70px}.rev h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#54104E}
+.rev>div{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1000px;margin:20px auto 0;align-items:start;text-align:left}
+.rev figure{border-radius:22px;padding:24px;color:#31265F;transform:translateY(20px);transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.rev figure:nth-child(2){transform:translateY(-6px)}
+.rev figure:hover{transform:translateY(-14px) rotate(-1.5deg)}.rev figure:nth-child(3){border:2px solid #FFCEB3}
+.rev .tag{background:#fff;color:#701210;border-radius:30px;padding:3px 12px;font-size:12px;border:1px solid #701210}
+.rate{color:#D3002E;font-size:20px;letter-spacing:3px;margin:12px 0 6px}.rev blockquote{font-size:15px;min-height:100px}
+.rev figcaption{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:13px}.rev figcaption i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#54104E;color:#fff;font:700 1.1rem Poppins,sans-serif}.rev figcaption b{display:block;font:700 .95rem Poppins,sans-serif}
+@media(max-width:800px){.rev>div{grid-template-columns:minmax(0,1fr);max-width:400px}.rev figure,.rev figure:nth-child(2){transform:none}}
+@media(prefers-reduced-motion:reduce){.rev figure{transition:none}}
+.faq{background:#FF5C39;padding:64px 16px 76px;scroll-margin-top:70px}
+.faq>div{max-width:760px;margin:auto}.faq h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#54104E;text-align:center}.faq .sub{color:#701210;text-align:center;margin-bottom:28px}
+.faq details{background:#fff;margin-bottom:14px;padding:0 26px;border:1px solid #FFCEB3;border-radius:32px}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;cursor:pointer;list-style:none;font-weight:600;color:#701210}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"›";flex:none;font-size:22px;line-height:1;transition:rotate .2s}.faq [open] summary:after{rotate:90deg}
+.faq details p{padding:0 0 20px}
+@media(prefers-reduced-motion:reduce){.faq summary:after{transition:none}}
+.foot{position:relative;background:#6D2C20;color:#F5F5ED;padding:72px 24px 24px;scroll-margin-top:70px}
+.foot:before{content:"";position:absolute;left:0;right:0;top:-40px;height:80px;background:radial-gradient(circle closest-side,#6D2C20 98%,transparent) 0 0/80px 80px;background-repeat:round no-repeat}
+.fgrid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:32px;max-width:1100px;margin:auto}
+.brand img{display:block;width:min(100%,260px);height:auto;margin-bottom:18px}.brand .motto{margin:0 0 4px}
+.foot h3{font:700 1.1rem Poppins,sans-serif;color:#FDC12C;margin-bottom:10px}.foot ul{list-style:none}
+.foot a,.foot li button{display:inline-block;color:#F5F5ED;padding:6px 0;transition:translate .2s,color .2s}
+.foot li a:hover,.foot li button:hover{color:#FDC12C;translate:5px 0}
+.fend{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:40px auto 0;border-top:2px dashed rgba(245,245,237,.3);padding-top:18px;font-size:13px}
+.foot .fend a{background:#FDC12C;color:#54104E;border-radius:30px;padding:8px 18px}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}.brand{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.foot a,.foot button{transition:none}}
+.ig{background:#FFCEB3;padding:60px 16px 68px;text-align:center}.ig h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#54104E}.ig .sub{color:#701210;margin:8px 0 30px}
+.posts{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:1200px;margin:auto}.post{position:relative;aspect-ratio:1;padding:0;border-radius:18px;overflow:hidden;background:#54104E;border:3px solid #F5F5ED}
+.post img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}.post:hover img{transform:scale(1.06)}.post:hover{border-color:#FF5C39}
+.post span{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:#F5F5ED;color:#D3002E;display:grid;place-items:center}.post svg{width:18px;height:18px}
+@media(max-width:900px){.posts{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.posts{grid-template-columns:repeat(2,1fr)}}
+/* no-JavaScript controls */
+.vh{position:absolute;opacity:0;width:1px;height:1px}label{cursor:pointer}label:has(:focus-visible){outline:2px solid #294AD3;outline-offset:2px}
+[popover]{margin:auto;border:0;border-radius:20px;padding:24px;background:#F5F5ED;color:#6D2C20;text-align:center;width:min(90vw,340px)}[popover]::backdrop{background:rgba(49,38,95,.6)}
+[popover] button{background:#D3002E;color:#fff;border-radius:30px;padding:9px 24px;margin-top:12px}#find a{display:block;padding:8px}
+.search{justify-content:space-between;gap:10px;font-size:14px;padding:8px 14px}
+html{scroll-behavior:smooth}.item{scroll-margin-top:130px}
+.shop:has(#f-powder:checked) .item:not([data-type=powder]),.shop:has(#f-sachet:checked) .item:not([data-type=sachet]),.shop:has(#f-puffs:checked) .item:not([data-type=puffs]),.shop:has(#f-combo:checked) .item:not([data-type=combo]){display:none}
+.hero{overflow:clip}.track{animation:slide 12s cubic-bezier(.7,0,.2,1) infinite}@keyframes slide{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(-100%)}}
+.hero:has(#b1:checked) .track{animation:none;transform:translateX(0)}.hero:has(#b2:checked) .track{animation:none;transform:translateX(-100%)}
+.dots label{width:14px;height:14px;border-radius:14px;background:#F5F5ED;border:1px solid #701210}.dots label:has(:checked){width:30px;background:#FF5C39}
+.facts li{opacity:1;transform:none}
+.player figure{animation:step 18s infinite;animation-delay:calc(var(--i)*4.5s)}.player figure:nth-of-type(1){--i:0}.player figure:nth-of-type(2){--i:1}.player figure:nth-of-type(3){--i:2}.player figure:nth-of-type(4){--i:3}
+@keyframes step{0%{opacity:0}3%,25%{opacity:1}28%,100%{opacity:0}}.player img{transform:none}
+.bars i{flex:1;height:5px;border-radius:5px;background:linear-gradient(#FDC12C,#FDC12C) no-repeat left/0 100% rgba(255,255,255,.4);animation:fill4 18s linear infinite;animation-delay:calc(var(--i)*4.5s)}
+.bars i:nth-child(1){--i:0}.bars i:nth-child(2){--i:1}.bars i:nth-child(3){--i:2}.bars i:nth-child(4){--i:3}
+@keyframes fill4{0%{background-size:0 100%}25%,100%{background-size:100% 100%}}
+.player:hover figure,.player:hover .bars i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.player figure,.bars i{animation:none}.player{height:auto!important}.player figure{position:relative;opacity:1;height:420px}.controls{display:none}}
+/* four product boxes in a row */
+.shop{max-width:1280px}.items{gap:20px}.item{width:calc((100% - 60px)/4)}
+@media(max-width:1000px){.item{width:calc((100% - 20px)/2)}}@media(max-width:560px){.item{width:min(100%,330px)}}
+/* bestseller arrows (no JavaScript) */
+.arrows{position:relative;display:flex;justify-content:flex-end;gap:10px;max-width:1020px;margin:0 auto 14px;padding:0 0}
+.arrows label{display:none;place-items:center;width:44px;height:44px;border-radius:50%;background:#54104E;color:#fff}.arrows label:hover{background:#D3002E}
+.arrows:has(:focus-visible){outline:2px solid #294AD3;outline-offset:4px}
+.view{max-width:1020px;margin:0 auto;overflow:clip}.best .view .rail{overflow:visible;margin:0;padding:0;max-width:none;width:auto;transition:translate .5s}
+@media(prefers-reduced-motion:reduce){.best .view .rail{transition:none}}
+/* keep Buy now buttons in one line */
+.shop .item{display:flex;flex-direction:column}.shop .item .buy{margin-top:auto}
+/* all blog boxes use the same peach */
+.blog .bcard{background:#FFCEB3}
+/* side-arrow carousels */
+.car{position:relative;max-width:1140px;margin:0 auto;padding:0 60px}.shop .car{max-width:none}
+.car .view{max-width:none;width:auto;margin:0;overflow:clip}.best .view .rail{transition:none}
+.shop .items{flex-wrap:nowrap;justify-content:flex-start;margin-inline:0;max-width:none}.shop .item{flex:none}
+.go{position:absolute;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;background:#54104E;color:#fff;display:grid;place-items:center}.go:hover{background:#D3002E}.go.prev{left:0}.go.next{right:0}
+@media(max-width:560px){.car{max-width:390px;padding:0 44px}.go{width:36px;height:36px}}
+/* live search */
+.search{position:relative}.search input{padding:0}
+#hits{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #FFCEB3;border-radius:16px;text-align:left}
+#hits[hidden]{display:none}#hits li{padding:8px 10px}#hits button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:10px}#hits button:hover,#hits button:focus-visible{background:#F5F5ED}
+.player video{display:block;width:100%;height:100%;object-fit:cover}.how .player{height:auto;aspect-ratio:5/6}
+/* video arrows (no JavaScript) */
+.vids .arrows{max-width:1080px}.vids .arrows label{background:#F5F5ED;color:#31265F}.vids .arrows label:hover{background:#FF5C39;color:#fff}
+.vview{max-width:1080px;margin:0 auto;overflow:clip;overflow-clip-margin:10px}.vids .reels{overflow:visible;max-width:none;margin:0;transition:translate .5s}
+@media(max-width:1120px){.vview,.vids .arrows{margin-inline:12px}}
+@media(prefers-reduced-motion:reduce){.vids .reels{transition:none}}
+@media(min-width:801px){#v2,#v3{display:none}
+.vids:has(#v0:checked) .reels{translate:calc(0% - 0px)}.vids:has(#v0:checked) .prev[for=v1],.vids:has(#v0:checked) .next[for=v1]{display:grid}
+.vids:has(#v1:checked) .reels{translate:calc(-100% - 18px)}.vids:has(#v1:checked) .prev[for=v0],.vids:has(#v1:checked) .next[for=v0]{display:grid}
+.vids:has(#v2:checked) .reels{translate:calc(-100% - 18px)}.vids:has(#v2:checked) .prev[for=v0],.vids:has(#v2:checked) .next[for=v0]{display:grid}
+.vids:has(#v3:checked) .reels{translate:calc(-100% - 18px)}.vids:has(#v3:checked) .prev[for=v0],.vids:has(#v3:checked) .next[for=v0]{display:grid}
+}
+@media(max-width:800px){
+.vids:has(#v0:checked) .reels{translate:calc(0% - 0px)}.vids:has(#v0:checked) .prev[for=v3],.vids:has(#v0:checked) .next[for=v1]{display:grid}
+.vids:has(#v1:checked) .reels{translate:calc(-100% - 18px)}.vids:has(#v1:checked) .prev[for=v0],.vids:has(#v1:checked) .next[for=v2]{display:grid}
+.vids:has(#v2:checked) .reels{translate:calc(-200% - 36px)}.vids:has(#v2:checked) .prev[for=v1],.vids:has(#v2:checked) .next[for=v3]{display:grid}
+.vids:has(#v3:checked) .reels{translate:calc(-300% - 54px)}.vids:has(#v3:checked) .prev[for=v2],.vids:has(#v3:checked) .next[for=v0]{display:grid}
+}
+/* comparison table */
+.diff table{width:100%;max-width:900px;margin:28px auto 0;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #FFCEB3;border-radius:24px;overflow:hidden;text-align:left;color:#6D2C20}
+.diff th,.diff td{padding:16px 20px;border-top:1px solid #FFCEB3;vertical-align:top}.diff thead th{border:0;font:700 1rem Poppins,sans-serif;color:#54104E}
+.diff tbody th{color:#54104E}.diff tr>:nth-child(2){background:#FFCEB3;font-weight:600}.diff thead tr>:nth-child(2){background:#54104E;color:#fff}
+@media(max-width:600px){.diff table{font-size:13px;table-layout:fixed}.diff th,.diff td{padding:12px 8px;overflow-wrap:break-word}.diff thead th{font-size:.8rem}}
+/* founder */
+.founder{background:linear-gradient(#FFCEB3 50%,#fff 50%);padding:40px 0;scroll-margin-top:70px}
+.fbody{position:relative;background:#FDC12C;padding:30px max(24px,calc(50% - 520px));display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.fbody:before,.fbody:after{content:"";position:absolute;left:0;right:0;height:80px;background:radial-gradient(circle closest-side,#FDC12C 98%,transparent) 0 0/80px 80px;background-repeat:round no-repeat;z-index:0}
+.fbody:before{top:-40px}.fbody:after{bottom:-40px}.fbody>*{position:relative;z-index:1;min-width:0}
+.fpics{width:min(100%,460px);aspect-ratio:1;justify-self:center}
+.fpics img{position:absolute;object-fit:cover;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38'/%3E%3Ccircle cx='86.0' cy='50.0' r='14'/%3E%3Ccircle cx='79.1' cy='71.2' r='14'/%3E%3Ccircle cx='61.1' cy='84.2' r='14'/%3E%3Ccircle cx='38.9' cy='84.2' r='14'/%3E%3Ccircle cx='20.9' cy='71.2' r='14'/%3E%3Ccircle cx='14.0' cy='50.0' r='14'/%3E%3Ccircle cx='20.9' cy='28.8' r='14'/%3E%3Ccircle cx='38.9' cy='15.8' r='14'/%3E%3Ccircle cx='61.1' cy='15.8' r='14'/%3E%3Ccircle cx='79.1' cy='28.8' r='14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38'/%3E%3Ccircle cx='86.0' cy='50.0' r='14'/%3E%3Ccircle cx='79.1' cy='71.2' r='14'/%3E%3Ccircle cx='61.1' cy='84.2' r='14'/%3E%3Ccircle cx='38.9' cy='84.2' r='14'/%3E%3Ccircle cx='20.9' cy='71.2' r='14'/%3E%3Ccircle cx='14.0' cy='50.0' r='14'/%3E%3Ccircle cx='20.9' cy='28.8' r='14'/%3E%3Ccircle cx='38.9' cy='15.8' r='14'/%3E%3Ccircle cx='61.1' cy='15.8' r='14'/%3E%3Ccircle cx='79.1' cy='28.8' r='14'/%3E%3C/svg%3E") center/contain no-repeat}
+.fpics .big{width:80%;height:80%;right:0;top:0}.fpics .small{width:48%;height:48%;left:0;bottom:0;filter:saturate(1.1)}
+.fpics .prop{-webkit-mask:none;mask:none;aspect-ratio:1;height:auto;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 16px rgba(109,44,32,.25);animation:bob 5s ease-in-out infinite}
+.fbody h2{font:700 clamp(2rem,4.5vw,3.2rem)/1.12 Poppins,sans-serif;color:#54104E}
+.fbody .lead{font:italic 1.2rem Lora,serif;color:#701210;margin:10px 0 16px}
+.ticks{list-style:none;margin:18px 0}.ticks li{position:relative;padding:5px 0 5px 30px}
+.ticks li:before{content:"✓";position:absolute;left:0;top:8px;width:19px;height:19px;border-radius:50%;background:#54104E;color:#fff;font-size:12px;line-height:19px;text-align:center}
+.sign{margin-bottom:20px}.sign b{display:block;font:700 1.1rem Poppins,sans-serif;color:#701210}
+.founder a.cta{background:#54104E;color:#fff}.founder a.cta:hover{background:#D3002E}
+/* blog */
+.blog{background:#fff;padding:64px 16px 76px;scroll-margin-top:70px}.blog>h2,.blog>.sub{text-align:center}
+.blog h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.15 Poppins,sans-serif;color:#54104E}
+.bgrid{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:20px;max-width:1100px;margin:auto}
+.bcard{display:grid;grid-template-columns:180px minmax(0,1fr);background:#F5F5ED;border-radius:26px;overflow:hidden}
+.bcard img{width:100%;height:0;min-height:100%;object-fit:cover}.bcard>div{padding:18px 20px;align-self:center}
+.bcard small{color:#D3002E}.bcard h3{font:700 1.1rem/1.35 Poppins,sans-serif;color:#701210;margin:4px 0 6px}.bcard p{font-size:14px}
+.bcard button{margin-top:10px;background:#54104E;color:#fff;border-radius:30px;padding:7px 18px;font-size:13px}.bcard button:hover{background:#D3002E}
+.bcard.top{grid-row:span 2;display:flex;flex-direction:column;background:#FFCEB3}
+.bcard.top img{height:0;flex:1;min-height:260px}.bcard.top>div{align-self:stretch}.bcard.top h3{font-size:1.5rem}
+[popover].read{width:min(90vw,480px);text-align:left}.read h3{font:700 1.2rem Poppins,sans-serif;color:#54104E;margin-bottom:10px}.read p{margin-bottom:8px}
+@media(max-width:900px){.fbody{grid-template-columns:minmax(0,1fr);gap:28px}.bgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;max-width:620px}.bcard.top{grid-row:auto}.bcard.top img{height:300px;flex:none;min-height:0}}
+@media(max-width:520px){.bcard{grid-template-columns:minmax(0,1fr)}.bcard img{height:200px;min-height:0}}
+@media(prefers-reduced-motion:reduce){.fpics .prop{animation:none}}
+/* colourful face-off (replaces the plain comparison table) */
+section.diff.vsx{background:#FDC12C radial-gradient(rgba(255,255,255,.35) 3px,transparent 4px) 0 0/30px 30px;padding:64px 16px 72px;max-width:none}
+.vsx h2{color:#54104E}.vsx .sub{color:#701210}
+.vsx table,.vsx thead,.vsx tbody{display:block;width:100%;max-width:940px;margin:0 auto;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.vsx tr{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);gap:12px;margin-bottom:12px;align-items:stretch}
+.vsx th,.vsx td{display:flex;align-items:center;gap:12px;border:0;padding:12px 16px;border-radius:22px;font:600 15px/1.35 Inter,sans-serif;text-align:left;color:#54104E;background:none}
+.vsx thead th{flex-direction:column;justify-content:flex-end;text-align:center;font:700 1.25rem Poppins,sans-serif}
+.vsx thead .us{background:#FF5C39;color:#fff}.vsx thead .them{background:#E9E6F0;color:#31265F}
+.vsx thead div{display:flex;justify-content:center;align-items:center;height:130px;font-size:72px}
+.vsx thead img{height:130px;width:auto;max-width:50%;object-fit:contain;rotate:-7deg}.vsx thead img+img{rotate:7deg}
+.vsx thead b{display:grid;place-items:center;width:84px;height:84px;margin:auto;border-radius:50%;background:#54104E;color:#FDC12C;border:5px solid #fff;font:800 1.8rem Poppins,sans-serif;rotate:-8deg}
+.vsx tbody th{flex-direction:column;justify-content:center;gap:2px;text-align:center;font-size:13px}
+.vsx tbody th span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;font-size:28px}
+.vsx tbody .us{background:#fff;border:3px solid #FF5C39}.vsx tbody .them{background:rgba(255,255,255,.65);color:#31265F}
+.vsx i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:800 18px Poppins,sans-serif;color:#fff;background:#D3002E}
+.vsx .us i{background:#1F8A3B}.vsx i[aria-label=Varies]{background:#31265F}
+@media(max-width:640px){.vsx tr{grid-template-columns:1fr 1fr;gap:8px}.vsx thead th:first-child{display:none}
+.vsx tbody th{grid-column:1/-1;grid-row:1;flex-direction:row;gap:8px;font-size:15px}.vsx tbody th span{width:40px;height:40px;font-size:22px}
+.vsx tbody td{flex-direction:column;text-align:center;font-size:13px;padding:10px}.vsx thead div,.vsx thead img{height:90px}.vsx thead th{font-size:1rem}}
+/* compact: fits on one screen, topics on the left */
+.diff.vsx table thead th.us{background:#FF5C39;color:#fff}
+section.diff.vsx{padding:24px 16px 28px;scroll-margin-top:60px}.vsx h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin:0}.vsx .sub{margin:2px 0 14px}
+.vsx table,.vsx thead,.vsx tbody{max-width:900px}
+.vsx tr{grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:8px}
+.vsx th,.vsx td{padding:8px 14px;border-radius:16px}
+.vsx thead th{font-size:1.05rem}.vsx thead th:first-child{background:#54104E;justify-content:center}.vsx thead b{width:58px;height:58px;font-size:1.25rem;border-width:4px}
+.vsx thead div{height:70px;font-size:48px}.vsx thead img{height:70px}
+.vsx tbody th{flex-direction:row;justify-content:flex-start;gap:10px;font-size:14px;text-align:left;background:#FFCEB3}.vsx tbody th span{flex:none;width:38px;height:38px;font-size:21px}
+.vsx i{width:28px;height:28px;font-size:15px}
+@media(max-width:640px){.vsx tr{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.vsx tbody th{justify-content:center;padding:4px 10px}.vsx tbody th span{width:30px;height:30px;font-size:17px}
+.vsx tbody td{flex-direction:row;text-align:left;gap:8px;padding:8px;font-size:12px}.vsx i{width:22px;height:22px;font-size:12px}}
+/* no description line: names stay on one line so prices and buttons line up */
+.shop .item,.best .bs{container-type:inline-size}
+.shop .item h3,.best .bs h3{font-size:min(1.15rem,5.9cqi);min-height:0;margin-bottom:6px;white-space:nowrap}
+.shop .item strong{margin-top:0}
+</style>
+</head>
+<body>
+<!-- 1. ADVERTISEMENT STRIP -->
+<div class="strip"><div><span>Start your daily habit with our ₹20 Chocolate Sachet: 8g protein, no added sugar!</span><span>Start your daily habit with our ₹20 Chocolate Sachet: 8g protein, no added sugar!</span><span>Start your daily habit with our ₹20 Chocolate Sachet: 8g protein, no added sugar!</span><span>Start your daily habit with our ₹20 Chocolate Sachet: 8g protein, no added sugar!</span><span>Start your daily habit with our ₹20 Chocolate Sachet: 8g protein, no added sugar!</span><span>Start your daily habit with our ₹20 Chocolate Sachet: 8g protein, no added sugar!</span><span>Start your daily habit with our ₹20 Chocolate Sachet: 8g protein, no added sugar!</span><span>Start your daily habit with our ₹20 Chocolate Sachet: 8g protein, no added sugar!</span></div></div>
+
+<!-- 2. HEADER -->
+<header><div class="bar">
+<label id="menu"><input type="checkbox" class="vh" aria-label="Open menu">☰</label>
+<a class="logo" href="#"><img src="assets/logo-orange.png" alt="1More Pro"></a>
+<nav id="nav"><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#contact">Contact</a><a href="#story">Our story</a></nav>
+<div class="end"><div class="search"><input id="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><ul id="hits" aria-live="polite" hidden></ul></div>
+<div class="tools">
+<button type="button" popovertarget="m1" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h11l2-8H6M9 20h.01M17 20h.01"/></svg><span class="t">Cart</span></button>
+<button type="button" popovertarget="m2" aria-label="Login"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="t">Login</span></button>
+</div></div></div></header>
+
+<!-- 3. HERO BANNER (edit text here) -->
+<section class="hero" aria-label="Featured products"><div class="track">
+<article class="sl s1"><div class="copy"><span class="script">For no one else, but yourself!</span><h2>One more good thing<br>in your day</h2><a class="cta" href="#shop">Explore products</a></div>
+<img class="pk left" src="assets/cut-pouch.png" alt="Chocolate Protein Mix pouch"><img class="pk right" src="assets/cut-puffs.png" alt="Masala Protein Puffs pack"><div class="fx" aria-hidden="true"><img src="assets/prop-choco.png" alt="" style="width:47px;left:3%;top:12%;--x:50%;--end:22%;--d:4.7s;--w:-2.4s"><img src="assets/prop-puff.png" alt="" style="width:59px;left:88%;top:10%;--x:44%;--end:22%;--d:4.0s;--w:-3.3s"><img src="assets/prop-bean.png" alt="" style="width:48px;left:24%;top:66%;--x:46%;--end:22%;--d:6.0s;--w:-1.9s"><img src="assets/prop-choco.png" alt="" style="width:65px;left:70%;top:62%;--x:49%;--end:22%;--d:5.3s;--w:-0.6s"><img src="assets/prop-puff.png" alt="" style="width:59px;left:15%;top:38%;--x:53%;--end:22%;--d:5.0s;--w:-3.0s"><img src="assets/prop-bean.png" alt="" style="width:60px;left:82%;top:40%;--x:44%;--end:22%;--d:5.5s;--w:-2.4s"><img src="assets/prop-choco.png" alt="" style="width:49px;left:46%;top:74%;--x:43%;--end:22%;--d:5.7s;--w:-1.9s"></div></article>
+<article class="sl s2"><div class="copy"><span class="script">Baked, not fried</span><h2>Snack time,<br>with protein</h2><p>Masala puffs with 12g protein per serve and high fibre.</p><a class="cta" href="#shop">Shop puffs</a></div>
+<div class="stage rings"><img class="pk" src="assets/cut-puffs.png" alt="Masala Protein Puffs pack"><div class="fx in" aria-hidden="true"><img src="assets/prop-puff.png" alt="" style="width:54px;left:68%;--x:52%;--end:22%;--d:3.8s;--w:-1.6s"><img src="assets/prop-puff.png" alt="" style="width:41px;left:74%;--x:54%;--end:22%;--d:3.8s;--w:-0.4s"><img src="assets/prop-puff.png" alt="" style="width:35px;left:21%;--x:55%;--end:22%;--d:2.9s;--w:-2.5s"><img src="assets/prop-puff.png" alt="" style="width:43px;left:34%;--x:48%;--end:22%;--d:2.7s;--w:-2.3s"><img src="assets/prop-puff.png" alt="" style="width:55px;left:57%;--x:51%;--end:22%;--d:3.9s;--w:-3.4s"><img src="assets/prop-puff.png" alt="" style="width:48px;left:89%;--x:45%;--end:22%;--d:3.7s;--w:-3.9s"><img src="assets/prop-puff.png" alt="" style="width:45px;left:82%;--x:52%;--end:22%;--d:2.4s;--w:-3.3s"><img src="assets/prop-puff.png" alt="" style="width:37px;left:56%;--x:44%;--end:22%;--d:3.7s;--w:-4.0s"><img src="assets/prop-puff.png" alt="" style="width:52px;left:17%;--x:48%;--end:22%;--d:2.3s;--w:-1.2s"><img src="assets/prop-puff.png" alt="" style="width:54px;left:72%;--x:44%;--end:22%;--d:3.2s;--w:-0.2s"><img src="assets/prop-puff.png" alt="" style="width:38px;left:67%;--x:54%;--end:22%;--d:4.0s;--w:-2.0s"><img src="assets/prop-puff.png" alt="" style="width:37px;left:90%;--x:44%;--end:22%;--d:3.2s;--w:-0.1s"></div></div></article>
+</div><div class="dots"><label><input type="radio" class="vh" name="slide" id="b1" aria-label="Banner 1"></label><label><input type="radio" class="vh" name="slide" id="b2" aria-label="Banner 2"></label></div></section>
+<!-- 4. SHOP BY CATEGORY (edit names and prices here) -->
+<section id="shop" class="shop"><span id="categories"></span><h2>Pick your one more</h2><p class="sub">Small packs and easy habits, for any part of your day.</p>
+<div class="car"><button type="button" class="go prev" aria-label="Previous products">❮</button><div class="view"><div class="items rail"><article data-k="38g pack, no added sugar" class="item" id="p-powder" data-type="powder"><button class="photo" aria-label="Chocolate Protein Mix Pouch"><img src="assets/card-powder.jpg" alt="Chocolate Protein Mix Pouch"></button>
+<h3>Chocolate Protein Mix Pouch</h3><strong>Price coming soon</strong>
+<button class="buy" type="button" popovertarget="m9">Buy now</button></article><article data-k="15g, 8g protein, no added sugar" class="item" id="p-sachet" data-type="sachet"><button class="photo" aria-label="Chocolate Protein Sachet"><img src="assets/card-sachet.jpg" alt="Chocolate Protein Sachet"></button>
+<h3>Chocolate Protein Sachet</h3><strong>₹20</strong>
+<button class="buy" type="button" popovertarget="m9">Buy now</button></article><article data-k="35g, 12g protein per serve, baked" class="item" id="p-puffs" data-type="puffs"><button class="photo" aria-label="Masala Protein Puffs"><img src="assets/card-puffs.jpg" alt="Masala Protein Puffs"></button>
+<h3>Masala Protein Puffs</h3><strong>Price coming soon</strong>
+<button class="buy" type="button" popovertarget="m9">Buy now</button></article><article data-k="1 sachet and 1 puffs pack" class="item" id="p-combo" data-type="combo"><button class="photo" aria-label="Sip and Snack Combo"><img src="assets/card-combo.jpg" alt="Chocolate Protein Sachet and Masala Protein Puffs"></button>
+<h3>Sip and Snack Combo</h3><strong>Price coming soon</strong>
+<button class="buy" type="button" popovertarget="m9">Buy now</button></article></div></div><button type="button" class="go next" aria-label="Next products">❯</button></div></section>
+<!-- 5. BESTSELLERS (edit products, prices and ratings here) -->
+<section id="best" class="best"><h2>Most loved, one more time</h2><p class="sub">Easy picks for your everyday protein habit.</p>
+<div class="car"><button type="button" class="go prev" aria-label="Previous products">❮</button><div class="view"><div class="rail"><article data-k="15g, 8g protein" class="bs"><div class="pop"><img src="assets/cut-sachet.png" alt="Chocolate Protein Sachet"></div><h3>Chocolate Protein Sachet</h3>
+<p class="stars"><span aria-hidden="true">★★★★★</span> 4.8 <small>sample rating</small></p><strong>₹20</strong><button class="buy" type="button" popovertarget="m9">Add to cart</button></article><article data-k="35g, 12g protein per serve" class="bs"><div class="pop"><img src="assets/cut-puffs.png" alt="Masala Protein Puffs"></div><h3>Masala Protein Puffs</h3>
+<p class="stars"><span aria-hidden="true">★★★★★</span> 4.7 <small>sample rating</small></p><strong>Price coming soon</strong><button class="buy" type="button" popovertarget="m9">Add to cart</button></article><article data-k="No added sugar" class="bs"><div class="pop"><img src="assets/cut-pouch.png" alt="Chocolate Protein Mix Pouch"></div><h3>Chocolate Protein Mix Pouch</h3>
+<p class="stars"><span aria-hidden="true">★★★★★</span> 4.6 <small>sample rating</small></p><strong>Price coming soon</strong><button class="buy" type="button" popovertarget="m9">Add to cart</button></article><article data-k="1 sachet and 1 puffs pack" class="bs"><div class="pop duo"><img src="assets/cut-sachet.png" alt="Sip and Snack Combo"><img src="assets/cut-puffs.png" alt="Sip and Snack Combo"></div><h3>Sip and Snack Combo</h3>
+<p class="stars"><span aria-hidden="true">★★★★★</span> 4.7 <small>sample rating</small></p><strong>Price coming soon</strong><button class="buy" type="button" popovertarget="m9">Add to cart</button></article><article data-k="1 pouch and 1 puffs pack" class="bs"><div class="pop duo"><img src="assets/cut-pouch.png" alt="Home Pantry Combo"><img src="assets/cut-puffs.png" alt="Home Pantry Combo"></div><h3>Home Pantry Combo</h3>
+<p class="stars"><span aria-hidden="true">★★★★★</span> 4.5 <small>sample rating</small></p><strong>Price coming soon</strong><button class="buy" type="button" popovertarget="m9">Add to cart</button></article><article data-k="1 sachet and 1 pouch" class="bs"><div class="pop duo"><img src="assets/cut-sachet.png" alt="Chocolate Lover Combo"><img src="assets/cut-pouch.png" alt="Chocolate Lover Combo"></div><h3>Chocolate Lover Combo</h3>
+<p class="stars"><span aria-hidden="true">★★★★★</span> 4.6 <small>sample rating</small></p><strong>Price coming soon</strong><button class="buy" type="button" popovertarget="m9">Add to cart</button></article></div></div><button type="button" class="go next" aria-label="Next products">❯</button></div></section>
+<!-- 6. USP STRIP (edit text here) -->
+<section class="usp" aria-label="Why our products"><ul><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><b>8g protein</b><small>in every ₹20 sachet</small></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 9-12h-6z"/></svg></span><b>12g protein</b><small>per serve of puffs</small></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></span><b>No added sugar</b><small>chocolate protein mix</small></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 2-2 2-5 1-9z"/></svg></span><b>Baked, not fried</b><small>crunchy protein puffs</small></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V7M12 11C8 11 6 9 6 5c4 0 6 2 6 6zm0 4c4 0 6-2 6-6-4 0-6 2-6 6z"/></svg></span><b>High fibre</b><small>in our protein puffs</small></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.500 14h-9zM14 7l2-4M7 12h10"/></svg></span><b>Easy to mix</b><small>milk or water</small></li></ul></section>
+<!-- 7. HOW TO USE (edit text here) -->
+<section id="how" class="how"><h2>Mix it, sip it, love it</h2><p class="sub">How to enjoy your Chocolate Protein Mix.</p>
+<div class="howgrid"><div class="player"><video src="assets/how-to.mp4" poster="assets/how-1.jpg" autoplay muted loop playsinline aria-label="How to mix: get a glass ready, pour in the mix, stir well, then sip"></video></div>
+<!-- HIDDEN FOR NOW: step text and yellow progress lines.
+To bring them back, delete the video line above and remove this comment's opening and closing marks.
+<div class="player"><figure style="--bg:url(assets/how-1.jpg)"><img src="assets/how-1.jpg" alt="Get your glass ready"><figcaption><b>1. Get your glass ready</b>Take 200–250 ml of chilled water, milk or warm milk.</figcaption></figure><figure style="--bg:url(assets/how-2.jpg)"><img src="assets/how-2.jpg" alt="Pour in the mix"><figcaption><b>2. Pour in the mix</b>Tear one sachet and add it to your glass.</figcaption></figure><figure style="--bg:url(assets/how-3.jpg)"><img src="assets/how-3.jpg" alt="Stir well"><figcaption><b>3. Stir well</b>Stir until the powder blends in.</figcaption></figure><figure style="--bg:url(assets/how-4.jpg)"><img src="assets/how-4.jpg" alt="Sip and enjoy"><figcaption><b>4. Sip and enjoy</b>Your one more good thing for the day.</figcaption></figure><div class="controls"><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div>
+-->
+<ul class="good"><li><span>8g</span><div><b>Protein per sachet</b>Protein helps your body build and repair muscles.</div></li><li><span>0</span><div><b>Added sugar</b>Chocolate taste, with no sugar added to the mix.</div></li><li><span>🍫</span><div><b>Chocolate flavour</b>A tasty way to add protein to your routine.</div></li><li class="add">Also try it with smoothies, oats, curd or pancakes.</li></ul></div>
+<h3>Who can enjoy it?</h3><ul class="who"><li tabindex="0"><span aria-hidden="true">🎓</span><b>Students</b><p>Easy to carry between classes.</p></li><li tabindex="0"><span aria-hidden="true">💼</span><b>Professionals</b><p>A quick mix for a busy workday.</p></li><li tabindex="0"><span aria-hidden="true">👪</span><b>Parents</b><p>A simple habit for your own routine.</p></li><li tabindex="0"><span aria-hidden="true">🚌</span><b>Commuters</b><p>The sachet slips into any bag.</p></li><li tabindex="0"><span aria-hidden="true">🚶</span><b>Fitness beginners</b><p>A gentle first step, gym or no gym.</p></li><li tabindex="0"><span aria-hidden="true">🧒</span><b>Children</b><p>Ask a doctor first.</p></li></ul>
+<p class="doc"><b>Ask a doctor first</b> if you are pregnant or breastfeeding, managing a medical condition, or choosing for a child.</p></section>
+<!-- 8. OUR STORY / WHY US (edit text here) -->
+<section id="story" class="why"><div class="band"><div><h2>Made for your one more</h2><p class="motto">For no one else, but yourself!</p>
+<p>1More Pro is everyday protein for everyone, not just gym-goers. We believe a good habit can start small: one sachet, one snack, one day at a time.</p>
+<p>No pressure and no perfect body goals. Just progress, not perfection.</p></div>
+<div class="duo2"><img src="assets/cut-pouch.png" alt="Chocolate Protein Mix pouch"><img src="assets/cut-puffs.png" alt="Masala Protein Puffs pack"></div></div>
+<ul><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><b>Easy daily habit</b>One small step that fits your routine.</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10M7 8h10M7 4c8 0 8 9 0 9l8 8"/></svg></span><b>Affordable sachet</b>Start with just ₹20. No big tub needed.</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.500 13h-9zM14 8l2-5M7 13c3-2 6 2 10 0"/></svg></span><b>Simple to mix</b>Add to milk or water, stir and sip.</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9h.01M15 9h.01"/></svg></span><b>Tasty snacking</b>Masala puffs, baked not fried.</li></ul></section>
+<!-- 9. HOW WE ARE DIFFERENT (edit text here) -->
+<section class="diff vsx"><h2>Why 1More Pro?</h2><p class="sub">See how it differs from typical gym protein.</p>
+<table><thead><tr><th scope="col"><b>VS</b></th><th scope="col" class="us"><div><img src="assets/cut-pouch.png" alt=""><img src="assets/cut-puffs.png" alt=""></div>1More Pro</th><th scope="col" class="them"><div aria-hidden="true">🏋️</div>Typical gym protein</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span aria-hidden="true">🙋</span>Who it’s for</th><td class="us"><i role="img" aria-label="Yes">✓</i>Anyone with a busy day, gym or no gym</td><td class="them"><i role="img" aria-label="No">✗</i>Mainly aimed at gym-goers</td></tr>
+<tr><th scope="row"><span aria-hidden="true">💰</span>Starting price</th><td class="us"><i role="img" aria-label="Yes">✓</i>Try one sachet for ₹20</td><td class="them"><i role="img" aria-label="No">✗</i>Often starts with a larger tub</td></tr>
+<tr><th scope="row"><span aria-hidden="true">🥨</span>Formats</th><td class="us"><i role="img" aria-label="Yes">✓</i>Sachet, pouch and crunchy puffs</td><td class="them"><i role="img" aria-label="No">✗</i>Mostly powder</td></tr>
+<tr><th scope="row"><span aria-hidden="true">🍬</span>Added sugar</th><td class="us"><i role="img" aria-label="Yes">✓</i>No added sugar in the chocolate mix</td><td class="them"><i role="img" aria-label="Varies">?</i>Varies by brand</td></tr>
+<tr><th scope="row"><span aria-hidden="true">🌱</span>Daily habit</th><td class="us"><i role="img" aria-label="Yes">✓</i>Progress, not perfection</td><td class="them"><i role="img" aria-label="No">✗</i>Often built around workouts</td></tr>
+</tbody></table></section>
+<!-- 10. VIDEOS -->
+<section id="videos" class="vids"><h2>Press play on your one more</h2><p class="sub">Quick mixes, snack breaks and everyday moments.</p>
+<div class="arrows"><input type="radio" class="vh" name="vp" id="v0" aria-label="Video page 1" checked><input type="radio" class="vh" name="vp" id="v1" aria-label="Video page 2"><input type="radio" class="vh" name="vp" id="v2" aria-label="Video page 3"><input type="radio" class="vh" name="vp" id="v3" aria-label="Video page 4"><label class="prev" for="v0" title="Previous videos">❮</label><label class="prev" for="v1" title="Previous videos">❮</label><label class="prev" for="v2" title="Previous videos">❮</label><label class="prev" for="v3" title="Previous videos">❮</label><label class="next" for="v0" title="Next videos">❯</label><label class="next" for="v1" title="Next videos">❯</label><label class="next" for="v2" title="Next videos">❯</label><label class="next" for="v3" title="Next videos">❯</label></div>
+<div class="vview"><div class="reels"><button class="reel" type="button" popovertarget="m10" style="--bg:url(assets/how-2.jpg)" aria-label="Play: Pour your first glass"><img src="assets/how-2.jpg" alt="" loading="lazy"><span class="go">▶</span><span class="cap"><small>How to</small>Pour your first glass</span></button><button class="reel" type="button" popovertarget="m10" style="--bg:url(assets/life-puffs.jpg)" aria-label="Play: Crunch break with puffs"><img src="assets/life-puffs.jpg" alt="" loading="lazy"><span class="go">▶</span><span class="cap"><small>Snack time</small>Crunch break with puffs</span></button><button class="reel" type="button" popovertarget="m10" style="--bg:url(assets/how-3.jpg)" aria-label="Play: Stir it up warm"><img src="assets/how-3.jpg" alt="" loading="lazy"><span class="go">▶</span><span class="cap"><small>Kitchen</small>Stir it up warm</span></button><button class="reel" type="button" popovertarget="m10" style="--bg:url(assets/how-4.jpg)" aria-label="Play: Start with one glass"><img src="assets/how-4.jpg" alt="" loading="lazy"><span class="go">▶</span><span class="cap"><small>Morning</small>Start with one glass</span></button><button class="reel" type="button" popovertarget="m10" style="--bg:url(assets/how-1.jpg)" aria-label="Play: Tear, pour, done"><img src="assets/how-1.jpg" alt="" loading="lazy"><span class="go">▶</span><span class="cap"><small>₹20 sachet</small>Tear, pour, done</span></button><button class="reel" type="button" popovertarget="m10" style="--bg:url(assets/card-powder.jpg)" aria-label="Play: Keep it on your shelf"><img src="assets/card-powder.jpg" alt="" loading="lazy"><span class="go">▶</span><span class="cap"><small>Pouch</small>Keep it on your shelf</span></button><button class="reel" type="button" popovertarget="m10" style="--bg:url(assets/card-sachet.jpg)" aria-label="Play: Carry one in your bag"><img src="assets/card-sachet.jpg" alt="" loading="lazy"><span class="go">▶</span><span class="cap"><small>On the go</small>Carry one in your bag</span></button><button class="reel" type="button" popovertarget="m10" style="--bg:url(assets/card-puffs.jpg)" aria-label="Play: Baked, not fried"><img src="assets/card-puffs.jpg" alt="" loading="lazy"><span class="go">▶</span><span class="cap"><small>Masala puffs</small>Baked, not fried</span></button></div></div></section>
+<!-- 11. REVIEWS (edit text here) -->
+<section id="reviews" class="rev"><h2>Happy one-mores</h2><p class="sub">Small habits, shared in their own words.</p><div><figure style="background:#FFCEB3"><span class="tag">Sample review</span><div class="rate" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I keep a sachet in my bag. It mixes quickly between classes and the chocolate taste is nice.”</blockquote><figcaption><i aria-hidden="true">P</i><span><b>Priya Sharma</b>Nagpur</span></figcaption></figure><figure style="background:#FDC12C"><span class="tag">Sample review</span><div class="rate" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“The masala puffs are my evening break snack now. Crunchy, tasty and easy to share.”</blockquote><figcaption><i aria-hidden="true">R</i><span><b>Rahul Verma</b>Pune</span></figcaption></figure><figure style="background:#F5F5ED"><span class="tag">Sample review</span><div class="rate" role="img" aria-label="4 out of 5 stars">★★★★☆</div><blockquote>“Starting with a ₹20 sachet felt easy. I stir it into warm milk in the morning.”</blockquote><figcaption><i aria-hidden="true">S</i><span><b>Sneha Iyer</b>Bengaluru</span></figcaption></figure></div></section>
+<!-- 12. QUESTIONS (edit questions and answers here) -->
+<section id="faq" class="faq"><div><h2>One more question?</h2><p class="sub">Quick answers about 1More Pro.</p>
+<details name="faq"><summary>How much protein is in the ₹20 sachet?</summary><p>Each 15g Chocolate Protein Sachet gives you 8g of protein, with no added sugar.</p></details>
+<details name="faq"><summary>How do I make my drink?</summary><p>Take 200–250 ml of chilled water, milk or warm milk. Tear one sachet, pour it in, stir until it blends and enjoy.</p></details>
+<details name="faq"><summary>Do I need to go to the gym to have it?</summary><p>Not at all. 1More Pro is everyday protein for students, working people, parents and anyone with a busy day.</p></details>
+<details name="faq"><summary>Are the Masala Protein Puffs fried?</summary><p>No, they are baked. They have 12g protein per serve and are high in fibre.</p></details>
+<details name="faq"><summary>Can children or pregnant women have it?</summary><p>Please ask a doctor first. Do the same if you are breastfeeding or managing a medical condition.</p></details>
+<details name="faq"><summary>Can I pay online right now?</summary><p>Not yet. You can add products to your cart, but online payment is not available at the moment.</p></details>
+</div></section>
+<!-- 13. FOOTER (edit links here) -->
+<!-- INSTAGRAM (to link a box, change its <button> to <a href="your-post-link">) -->
+<section class="ig" aria-labelledby="igh"><h2 id="igh">Your one more, on Instagram</h2><p class="sub">Sips, snacks and everyday moments with 1More Pro.</p>
+<div class="posts"><button class="post" type="button" popovertarget="m3" aria-label="Instagram post: Tear and pour a sachet"><img src="assets/how-1.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span></button><button class="post" type="button" popovertarget="m3" aria-label="Instagram post: Masala puffs"><img src="assets/life-puffs.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span></button><button class="post" type="button" popovertarget="m3" aria-label="Instagram post: Stirring a chocolate drink"><img src="assets/how-3.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span></button><button class="post" type="button" popovertarget="m3" aria-label="Instagram post: Protein mix pouch"><img src="assets/life-powder.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span></button><button class="post" type="button" popovertarget="m3" aria-label="Instagram post: Protein puffs pack"><img src="assets/card-puffs.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span></button><button class="post" type="button" popovertarget="m3" aria-label="Instagram post: Protein sachet"><img src="assets/life-sachet.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span></button></div></section>
+<!-- FOUNDER (change the photos, name and story here) -->
+<section id="founder" class="founder" aria-labelledby="fh"><div class="fbody">
+<div class="fpics"><img class="big" src="assets/how-3.jpg" alt="A chocolate protein drink being stirred in a kitchen"><img class="small" src="assets/how-2.jpg" alt="Pouring a sachet into a glass">
+<img class="prop" src="assets/ing-choco.jpg" alt="Chocolate pieces" style="width:19%;left:2%;top:8%;animation-delay:0s"><img class="prop" src="assets/ing-beans.jpg" alt="Cocoa beans" style="width:16%;left:52%;bottom:0;animation-delay:-3.5s"><img class="prop" src="assets/ing-milk.jpg" alt="Milk with cocoa powder" style="width:20%;right:-2%;bottom:7%;animation-delay:-2s"><img class="prop" src="assets/ing-powder.jpg" alt="Cocoa powder" style="width:17%;left:1%;top:32%;animation-delay:-1s"></div>
+<div><h2 id="fh">Meet our founder</h2><p class="lead">The thinking behind your one more.</p>
+<p>1More Pro began with a simple idea: protein should be for everyone, not just gym-goers, and a good habit can start small.</p>
+<ul class="ticks"><li>Start with one ₹20 sachet, no big tub needed</li><li>Everyday protein for students, workers and parents</li><li>Progress, not perfection</li></ul>
+<p class="sign"><b>Founder name</b>Founder, 1More Pro</p><a class="cta" href="#shop">Explore products</a></div></div></section>
+<!-- BLOG (edit cards here, and the full articles near the bottom of the page) -->
+<section id="blog" class="blog" aria-labelledby="bh"><h2 id="bh">From the 1More blog</h2><p class="sub">Simple ideas for your everyday protein habit.</p>
+<div class="bgrid">
+<article class="bcard top"><img src="assets/how-2.jpg" alt=""><div><small>How to</small><h3>Your first glass, in four easy steps</h3><p>Get a glass, pour, stir and sip. Here is how to do it.</p><button type="button" popovertarget="blog1">Read article</button></div></article>
+<article class="bcard"><img src="assets/life-sachet.jpg" alt=""><div><small>On the go</small><h3>Carry one more in your bag</h3><p>The ₹20 sachet slips into any bag.</p><button type="button" popovertarget="blog2">Read article</button></div></article>
+<article class="bcard"><img src="assets/life-puffs.jpg" alt=""><div><small>Snack time</small><h3>A crunch break with Masala Puffs</h3><p>Baked, not fried, for your evening break.</p><button type="button" popovertarget="blog3">Read article</button></div></article>
+</div></section>
+<footer id="contact" class="foot"><div class="fgrid">
+<div class="brand"><img src="assets/logo-cream.png" alt="1More Pro"><p class="motto">For no one else, but yourself!</p><p>Progress, not perfection.</p></div>
+<div><h3>Explore</h3><ul><li><a href="#shop">Shop</a></li><li><a href="#how">How to use</a></li><li><a href="#videos">Videos</a></li><li><a href="#founder">Our founder</a></li><li><a href="#blog">Blog</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><button type="button" popovertarget="m3">Instagram</button></li><li><button type="button" popovertarget="m4">YouTube</button></li></ul></div>
+<div><h3>Help</h3><ul><li><button type="button" popovertarget="m5">Contact us</button></li><li><button type="button" popovertarget="m6">Privacy policy</button></li><li><button type="button" popovertarget="m7">Shipping and returns</button></li><li><button type="button" popovertarget="m8">Terms of use</button></li></ul></div>
+</div><div class="fend"><span>© 2026 1More Pro</span></div></footer>
+<!-- NEXT SECTIONS GO HERE -->
+<div id="blog1" class="read" popover><h3>Your first glass, in four easy steps</h3><p>Take 200–250 ml of chilled water, milk or warm milk.</p><p>Tear one sachet and pour it into your glass.</p><p>Stir until the powder blends in, then sip.</p><button type="button" popovertarget="blog1" popovertargetaction="hide">Close</button></div>
+<div id="blog2" class="read" popover><h3>Carry one more in your bag</h3><p>Keep a 15g sachet in your college, office or gym bag.</p><p>Each sachet has 8g of protein and no added sugar. Add water or milk when you are ready.</p><button type="button" popovertarget="blog2" popovertargetaction="hide">Close</button></div>
+<div id="blog3" class="read" popover><h3>A crunch break with Masala Puffs</h3><p>Our Masala Protein Puffs are baked, not fried.</p><p>They have 12g protein per serve and are high in fibre. Easy to share at work or at home.</p><button type="button" popovertarget="blog3" popovertargetaction="hide">Close</button></div>
+<div id="m1" popover><p>Your cart is empty.</p><button type="button" popovertarget="m1" popovertargetaction="hide">Close</button></div>
+<div id="m2" popover><p>Login is coming soon.</p><button type="button" popovertarget="m2" popovertargetaction="hide">Close</button></div>
+<div id="m3" popover><p>Our Instagram link is coming soon.</p><button type="button" popovertarget="m3" popovertargetaction="hide">Close</button></div>
+<div id="m4" popover><p>Our YouTube link is coming soon.</p><button type="button" popovertarget="m4" popovertargetaction="hide">Close</button></div>
+<div id="m5" popover><p>Contact us is coming soon.</p><button type="button" popovertarget="m5" popovertargetaction="hide">Close</button></div>
+<div id="m6" popover><p>Privacy policy is coming soon.</p><button type="button" popovertarget="m6" popovertargetaction="hide">Close</button></div>
+<div id="m7" popover><p>Shipping and returns is coming soon.</p><button type="button" popovertarget="m7" popovertargetaction="hide">Close</button></div>
+<div id="m8" popover><p>Terms of use is coming soon.</p><button type="button" popovertarget="m8" popovertargetaction="hide">Close</button></div>
+<div id="m9" popover><p>Online ordering is not available yet.</p><button type="button" popovertarget="m9" popovertargetaction="hide">Close</button></div>
+<div id="m10" popover><p>Video coming soon.</p><button type="button" popovertarget="m10" popovertargetaction="hide">Close</button></div>
+<script>
+// Side arrows: move one card at a time, looping round
+document.querySelectorAll('.car').forEach(car=>{
+  const rail=car.querySelector('.rail'); let busy=false, x=null;
+  const move=dir=>{
+    if(busy) return;
+    const c=rail.children, step=c[1].offsetLeft-c[0].offsetLeft;
+    const time=matchMedia('(prefers-reduced-motion: reduce)').matches?0:350;
+    busy=true;
+    if(dir<0) rail.prepend(rail.lastElementChild);
+    const anim=rail.animate({translate:dir>0?['0px',-step+'px']:[-step+'px','0px']},{duration:time,easing:'ease'});
+    anim.onfinish=()=>{ if(dir>0) rail.append(rail.firstElementChild); busy=false; };
+  };
+  car.querySelector('.prev').onclick=()=>move(-1);
+  car.querySelector('.next').onclick=()=>move(1);
+  rail.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+  rail.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x; if(Math.abs(d)>40) move(d<0?1:-1);});
+});
+// Header search: results appear as you type
+const q=document.getElementById('q'), hits=document.getElementById('hits'), found=new Map();
+document.querySelectorAll('.item, .bs').forEach(card=>{
+  const name=card.querySelector('h3').textContent;
+  if(!found.has(name)) found.set(name,card);
+});
+const open=card=>{
+  const rail=card.parentElement;
+  while(rail.firstElementChild!==card) rail.append(rail.firstElementChild);
+  hits.hidden=true; q.value=''; q.blur();
+  card.scrollIntoView({block:'center'});
+};
+const show=()=>{
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  hits.replaceChildren(); hits.hidden=!words.length;
+  if(!words.length) return;
+  found.forEach((card,name)=>{
+    const text=(name+' '+(card.dataset.k||'')).toLowerCase();
+    if(!words.every(w=>text.includes(w))) return;
+    const li=document.createElement('li'), b=document.createElement('button');
+    b.type='button'; b.textContent=name; b.onclick=()=>open(card);
+    li.className='r'; li.style.padding=0; li.append(b); hits.append(li);
+  });
+  if(!hits.children.length){const li=document.createElement('li'); li.textContent='No products found'; hits.append(li);}
+};
+q.addEventListener('input',show); q.addEventListener('focus',show);
+q.addEventListener('keydown',e=>{
+  if(e.key==='Enter') hits.querySelector('button')?.click();
+  if(e.key==='Escape') hits.hidden=true;
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.search')) hits.hidden=true; });
+</script>
+</body>
+</html>
